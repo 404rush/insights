@@ -23,8 +23,9 @@
 
 ### 🏆 GitHub Trophies
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=404rush&theme=tokyonight&no-frame=true&no-bg=true&row=1&column=6" alt="404rush's GitHub Trophies" />
+  <img src="https://raw.githubusercontent.com/404rush/insights/output/trophy.svg" alt="404rush's GitHub Trophies" />
 </p>
+
 
 ---
 
