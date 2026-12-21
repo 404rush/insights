@@ -86,21 +86,21 @@
 
 ### 💻 System Info (`neofetch`)
 <p align="center">
-  <img src="[HTTPS]github-readme-terminal[DOT]vercel[DOT]app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Terminal Info" />
+  <img src="https://github-readme-terminal.vercel.app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Terminal Info" />
 </p>
 
 ---
 
 ### ⚡ Coding Companion
 <p align="center">
-  <img src="[HTTPS]pokemon-card[DOT]vercel[DOT]app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Pokemon Companion" />
+  <img src="https://pokemon-card.vercel.app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Pokemon Companion" />
 </p>
 
 ---
 
 ### 👾 Pac-Man Contribution Eater
 <p align="center">
-  <img src="[HTTPS]raw[DOT]githubusercontent[DOT]com/404rush/insights/output/pacman-contribution-graph-dark.svg" alt="Pac-Man Contribution Graph" />
+  <img src="https://raw.githubusercontent.com/404rush/insights/output/pacman-contribution-graph-dark.svg" alt="Pac-Man Contribution Graph" />
 </p>
 
 ---
@@ -108,20 +108,20 @@
 ### 🎧 Currently Listening To
 <p align="center">
   <!-- Requires connecting your Spotify account once at novatorem.vercel.app -->
-  <img src="[HTTPS]novatorem[DOT]vercel[DOT]app/api/spotify?background_color=1a1b26&border_color=7aa2f7&scan=true" alt="Spotify Now Playing" />
+  <img src="https://novatorem.vercel.app/api/spotify?background_color=1a1b26&border_color=7aa2f7&scan=true" alt="Spotify Now Playing" />
 </p>
 
 ---
 
 ### 🃏 Fresh Dev Meme
 <p align="center">
-  <img width="420" src="[HTTPS]random-memer[DOT]vercel[DOT]app/" alt="Random Programming Meme" />
+  <img width="420" src="https://random-memer.vercel.app/" alt="Random Programming Meme" />
 </p>
 
 ---
 
 <p align="center">
-  <img src="[HTTPS]capsule-render[DOT]vercel[DOT]app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=404rush&fontSize=70&fontColor=c0caf5&animation=twinkling&fontAlignY=38&desc=Error%20404%3A%20Sleep%20Not%20Found&descAlignY=58&descSize=20" alt="404rush Header Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=404rush&fontSize=70&fontColor=c0caf5&animation=twinkling&fontAlignY=38&desc=Error%20404%3A%20Sleep%20Not%20Found&descAlignY=58&descSize=20" alt="404rush Header Banner" />
 </p>
 
 ---
