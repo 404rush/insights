@@ -1,4 +1,4 @@
-name: insights
+name: Rush Insights
 description: Draw GitHub profile cards and games inside your own repo. One step, no servers, no extra token.
 author: 404rush
 branding: { icon: grid, color: blue }
