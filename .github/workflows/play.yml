@@ -1,0 +1,28 @@
+# Visitors play by opening an issue such as "four: 3", "wall: 12,5 blue", "word: e" or "mines: c4".
+name: Play
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [src/play/**]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  move:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'four:') || startsWith(github.event.issue.title, 'wall:') || startsWith(github.event.issue.title, 'word:') || startsWith(github.event.issue.title, 'mines:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # On the job, so an ordinary bug report never pushes a waiting move out of the queue.
+    concurrency:
+      group: play
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node src/play/run.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

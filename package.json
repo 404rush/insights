@@ -1,0 +1,23 @@
+{
+  "name": "insights",
+  "version": "1.0.0",
+  "description": "GitHub profile cards and games that run in your own repo, on a free host, or in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Arush Giri (https://github.com/404rush)",
+  "repository": "github:404rush/insights",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "insights": "bin/insights.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gallery": "node scripts/gallery.js && node scripts/readme.js",
+    "catalog": "node scripts/recipes.js && node scripts/catalog.js",
+    "check-tools": "node scripts/check-tools.js",
+    "build": "node scripts/build-site.js",
+    "dev": "node scripts/build-site.js && node bin/serve.js"
+  }
+}

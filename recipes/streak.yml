@@ -1,0 +1,25 @@
+# Classic streak card, from https://github.com/DenverCoder1/github-readme-streak-stats
+# Copy this file to .github/workflows/streak.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: streak/streak.svg
+name: Classic streak card
+on:
+  schedule:
+    - cron: "20 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DenverCoder1/github-readme-streak-stats@main
+        with:
+          options: user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true
+          path: dist/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: streak

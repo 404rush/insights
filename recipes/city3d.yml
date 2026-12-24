@@ -1,0 +1,25 @@
+# 3D contribution calendar, from https://github.com/yoshi389111/github-profile-3d-contrib
+# Copy this file to .github/workflows/city3d.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: city3d/profile-green-animate.svg, city3d/profile-night-rainbow.svg
+name: 3D contribution calendar
+on:
+  schedule:
+    - cron: "50 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - run: mkdir -p dist && cp profile-3d-contrib/profile-green-animate.svg profile-3d-contrib/profile-night-rainbow.svg dist/
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: city3d

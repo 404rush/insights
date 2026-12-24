@@ -1,0 +1,26 @@
+# 31 day activity curve, from https://github.com/maurodesouza/github-readme-activity-graph-action
+# Copy this file to .github/workflows/activity.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: activity/activity-graph.svg
+name: 31 day activity curve
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: maurodesouza/github-readme-activity-graph-action@v1
+        with:
+          username: ${{ github.repository_owner }}
+          options: theme=tokyo-night&hide_border=true&area=true
+          output_path: dist/activity-graph.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: activity

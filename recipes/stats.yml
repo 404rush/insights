@@ -1,0 +1,32 @@
+# Classic stats and top languages cards, from https://github.com/stats-organization/github-readme-stats-action
+# Copy this file to .github/workflows/stats.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: stats/stats.svg, stats/top-langs.svg
+name: Classic stats and top languages cards
+on:
+  schedule:
+    - cron: "10 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_border=true
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: stats

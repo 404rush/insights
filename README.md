@@ -1,150 +1,190 @@
-<div align="center">
-
-<!-- 1. Animated Typing Header -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Hi+there%2C+I'm+404rush+%F0%9F%91%8B;Full-Stack+Builder+%26+Code+Explorer;Turning+Coffee+Into+Commits+%E2%98%95" alt="Typing SVG" />
-
-<br/>
-
-<!-- 2. Profile View Counter & GitHub Followers -->
-<img src="https://komarev.com/ghpvc/?username=404rush&label=Profile%20Views&color=7aa2f7&style=for-the-badge" alt="Profile Views" />
-<img src="https://img.shields.io/github/followers/404rush?label=Followers&style=for-the-badge&color=bb9af7&labelColor=1a1b26" alt="Followers" />
-
-</div>
-
----
-
-### 🛠️ Tech Stack & Tools
 <p align="center">
-  <!-- Edit the comma-separated list below to match your stack -->
-  <img src="https://skillicons.dev/icons?i=py,js,ts,react,nextjs,nodejs,cpp,git,docker,linux,vscode&theme=dark" alt="Tech Stack" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/skyline-dark.svg"><img alt="A year of commits drawn as a night skyline" src="gallery/skyline-light.svg"></picture>
 </p>
 
----
+# Insights
 
-### 🏆 GitHub Trophies
+Cards and games for your GitHub profile, drawn inside your own repo.
+
+Most README cards are images from somebody else's free server. When that server is busy or gone, your profile shows broken images. This project gives you three ways out:
+
+1. **50 things of its own**: 45 widgets, four games visitors can play, and a music box. The widgets are drawn by a GitHub Action in your repo or by a copy you host for free.
+2. **10 ready workflows** for popular tools by other people, so those run in your repo too.
+3. **A directory of 40 tools**, with how to run each one yourself.
+
+**[Open the builder](https://404rush.github.io/insights/)**, type your username, pick what you like, and copy the code.
+
+## Put it on your profile
+
+**1.** In your profile repo (the one named after you), save this as `.github/workflows/insights.yml`:
+
+```yaml
+name: Insights
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: 404rush/insights@main
+        with:
+          widgets: overview, streak, skyline
+          timezone: Asia/Kolkata
+```
+
+**2.** Open the Actions tab, choose Insights, and press **Run workflow**.
+
+**3.** Open the new `output` branch. Its README has the image code ready to paste. There is no token to make and no server to run.
+
+GitHub pauses scheduled workflows in a public repo after 60 days without activity. If your cards stop changing, open the Actions tab and switch the workflow back on.
+
+<details>
+<summary>All the options</summary>
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `user` | repo owner | Whose activity to draw |
+| `widgets` | `all` | Names from the [gallery](docs/GALLERY.md), separated by commas |
+| `theme-dark` | `tokyonight` | Shown to readers in dark mode |
+| `theme-light` | `daylight` | Shown to readers in light mode |
+| `timezone` | `UTC` | Used by the coding clock and for "today" |
+| `hide-languages` | none | For example `HTML, Jupyter Notebook` |
+| `branch` | `output` | Where the images go |
+| `folder` | none | A folder inside that branch |
+| `token` | built in | Only needed if you want a different token |
+
+Themes: `tokyonight`, `daylight`, `github-dark`, `github-light`, `gruvbox`, `dracula`, `nord`, `gameboy`, `amber`.
+
+Private work counts only if you turn on private contributions in your GitHub profile settings.
+
+</details>
+
+## The widgets
+
+A few of the 45 are below, with a made-up developer. **[See all of them](docs/GALLERY.md).** They follow your light or dark setting, and stay still if your device asks for less motion.
+
+<!-- gallery -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/404rush/insights/output/trophy.svg" alt="404rush's GitHub Trophies" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/pet-dark.svg"><img alt="Repo pet" src="gallery/pet-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/character-dark.svg"><img alt="Character sheet" src="gallery/character-light.svg" width="49%"></picture>
 </p>
 
-
----
-
-### 📊 Core Stats & Top Languages
 <p align="center">
-  <img height="180em" src="https://github-readme-stats-fast.vercel.app/api?username=404rush&show_icons=true&theme=tokyonight&count_private=true&hide_border=true" alt="404rush's GitHub Stats" />
-  <img height="180em" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=404rush&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" alt="Top Languages" />
-</p>
-
-
----
-
-### 🕒 Coding Habits & Commit Insights
-<p align="center">
-  <!-- Productive hours set to IST (utcOffset=5.5) -->
-  <img height="180em" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=404rush&theme=tokyonight&utcOffset=5.5" alt="Productive Time" />
-  <img height="180em" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=404rush&theme=tokyonight" alt="Most Commit Language" />
-</p>
-
----
-
-### 🔥 Commit Streak & 31-Day Activity Curve
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=404rush&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/solar-dark.svg"><img alt="Solar system" src="gallery/solar-light.svg"></picture>
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=404rush&theme=tokyo-night&hide_border=true&area=true" alt="404rush's Activity Graph" />
-</p>
-
-
----
-
-### 🕹️ Fun Corner: Retro Visitor Counter, Dev Quotes & Jokes
-<p align="center">
-  <img src="https://count.getloli.com/@404rush?name=404rush&theme=moebooru&padding=6&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" alt="Moe Counter" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/gazette-dark.svg"><img alt="The Daily Commit" src="gallery/gazette-light.svg"></picture>
 </p>
 
 <p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random Dev Quote" />
-  <br/>
-  <img src="https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder" alt="Random Dev Joke" />
-
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/vinyl-dark.svg"><img alt="Year on vinyl" src="gallery/vinyl-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/hive-dark.svg"><img alt="The hive" src="gallery/hive-light.svg" width="49%"></picture>
 </p>
-
----
-
-### 🐍 Contribution Snake
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/404rush/insights/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/404rush/insights/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/404rush/insights/output/github-contribution-grid-snake.svg" />
-  </picture>
-</p>
-
----
-
-### 💻 System Info (`neofetch`)
-<p align="center">
-  <img src="https://github-readme-terminal.vercel.app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Terminal Info" />
-</p>
-
----
-
-### ⚡ Coding Companion
-<p align="center">
-  <img src="https://pokemon-card.vercel.app/api?username=404rush&theme=tokyonight&hide_border=true" alt="Pokemon Companion" />
-</p>
-
----
-
-### 👾 Pac-Man Contribution Eater
-<p align="center">
-  <img src="https://raw.githubusercontent.com/404rush/insights/output/pacman-contribution-graph-dark.svg" alt="Pac-Man Contribution Graph" />
-</p>
-
----
-
-### 🎧 Currently Listening To
-<p align="center">
-  <!-- Requires connecting your Spotify account once at novatorem.vercel.app -->
-  <img src="https://novatorem.vercel.app/api/spotify?background_color=1a1b26&border_color=7aa2f7&scan=true" alt="Spotify Now Playing" />
-</p>
-
----
-
-### 🃏 Fresh Dev Meme
-<p align="center">
-  <img width="420" src="https://random-memer.vercel.app/" alt="Random Programming Meme" />
-</p>
-
----
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=404rush&fontSize=70&fontColor=c0caf5&animation=twinkling&fontAlignY=38&desc=Error%20404%3A%20Sleep%20Not%20Found&descAlignY=58&descSize=20" alt="404rush Header Banner" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/garden-dark.svg"><img alt="Repo garden" src="gallery/garden-light.svg"></picture>
 </p>
 
----
-
-
-
-
-<!--
-### 🎮 Optional Add-Ons (Remove comment tags to enable)
-
-#### Competitive Programming (LeetCode & Codeforces)
 <p align="center">
-  <img height="170em" src="https://leetcard.jacoblin.cool/404rush?theme=tokyonight&font=Fira%20Code&ext=heatmap" alt="LeetCode Stats" />
-  <img height="170em" src="https://codeforces-readme-stats.vercel.app/api/card?username=404rush&theme=tokyonight" alt="Codeforces Stats" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/overview-dark.svg"><img alt="Overview" src="gallery/overview-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/streak-dark.svg"><img alt="Streak" src="gallery/streak-light.svg" width="49%"></picture>
 </p>
 
-#### 3D Isometric Contribution City (via yoshi389111/github-profile-3d-contrib)
 <p align="center">
-  <img src="https://raw.githubusercontent.com/404rush/404rush/main/profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contributions" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/trail-dark.svg"><img alt="Mountain trail" src="gallery/trail-light.svg"></picture>
 </p>
 
-#### Weekly IDE Coding Hours (WakaTime)
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/wakatime?username=404rush&theme=tokyonight&hide_border=true" alt="WakaTime Stats" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/bingo-dark.svg"><img alt="Developer bingo" src="gallery/bingo-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/maze-dark.svg"><img alt="Daily maze" src="gallery/maze-light.svg" width="49%"></picture>
 </p>
--->
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/pace-dark.svg"><img alt="Year against year" src="gallery/pace-light.svg"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="gallery/fireworks-dark.svg"><img alt="Fireworks" src="gallery/fireworks-light.svg"></picture>
+</p>
+<!-- /gallery -->
+
+## Play right here
+
+Pick a move. It opens an issue with the title filled in, a workflow plays your move, the bot answers, and the picture changes a few minutes later.
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/404rush/insights/output/play/four-dark.svg"><img alt="Four in a row, visitors against the bot" src="https://raw.githubusercontent.com/404rush/insights/output/play/four-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/404rush/insights/output/play/wall-dark.svg"><img alt="Pixel wall painted by visitors" src="https://raw.githubusercontent.com/404rush/insights/output/play/wall-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/404rush/insights/output/play/mines-dark.svg"><img alt="Bug sweeper, a shared field of ten bugs" src="https://raw.githubusercontent.com/404rush/insights/output/play/mines-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/404rush/insights/output/play/word-dark.svg"><img alt="Code word, guessed one letter at a time" src="https://raw.githubusercontent.com/404rush/insights/output/play/word-light.svg" width="49%"></picture>
+</p>
+
+**Four in a row:** drop in column
+[1](https://github.com/404rush/insights/issues/new?title=four%3A%201),
+[2](https://github.com/404rush/insights/issues/new?title=four%3A%202),
+[3](https://github.com/404rush/insights/issues/new?title=four%3A%203),
+[4](https://github.com/404rush/insights/issues/new?title=four%3A%204),
+[5](https://github.com/404rush/insights/issues/new?title=four%3A%205),
+[6](https://github.com/404rush/insights/issues/new?title=four%3A%206) or
+[7](https://github.com/404rush/insights/issues/new?title=four%3A%207)
+
+**Pixel wall:** [paint a square](https://github.com/404rush/insights/issues/new?title=wall%3A%2012%2C5%20blue). The title is `wall: column,row colour`.
+
+**Bug sweeper:** [open a square](https://github.com/404rush/insights/issues/new?title=mines%3A%20e4) with `mines: e4`, or [flag one](https://github.com/404rush/insights/issues/new?title=mines%3A%20flag%20e4) with `mines: flag e4`.
+
+**Code word:** [guess a letter](https://github.com/404rush/insights/issues/new?title=word%3A%20e) with `word: e`.
+
+The [builder](https://404rush.github.io/insights/#play) lets you click a square instead of typing it. The answers sit in plain sight in the `output` branch, so no peeking.
+
+To run the games on your own profile, fork this repo, tick **Issues** in the fork's settings, enable workflows in its Actions tab, and change `404rush` in the links. To switch them off, delete `.github/workflows/play.yml`.
+
+## Host it instead
+
+A host gives you fresh cards by link, with no workflow. Make a [classic token](https://github.com/settings/tokens/new?description=insights) with **no boxes ticked**, then deploy:
+
+| Host | How |
+| --- | --- |
+| Vercel | [Deploy](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F404rush%2Finsights&env=GITHUB_TOKEN,ALLOWED_USERS) |
+| Netlify | [Deploy](https://app.netlify.com/start/deploy?repository=https%3A%2F%2Fgithub.com%2F404rush%2Finsights) |
+| Cloudflare Workers | [Deploy](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2F404rush%2Finsights), then `npx wrangler secret put GITHUB_TOKEN` |
+| Render | [Deploy](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2F404rush%2Finsights) |
+| Anything with Node 20 | `node scripts/build-site.js && GITHUB_TOKEN=... node bin/serve.js` |
+
+Set `GITHUB_TOKEN` to the token and `ALLOWED_USERS` to your username, so other people cannot use up your hourly limit. Then link to a card:
+
+```html
+<img src="https://YOUR-APP/api/skyline?user=YOU&theme=nord&tz=Asia/Kolkata">
+```
+
+## Tools by other people
+
+[`docs/DIRECTORY.md`](docs/DIRECTORY.md) lists 40 tools and says whether each runs in your repo, on a free host, or only by link. [`recipes/`](recipes) has a workflow for ten of them, written from each tool's own documentation. Copy a file, run it once, done.
+
+Several workflows can share the `output` branch. The small [`publish`](publish/action.yml) step used by every recipe adds files and leaves the rest alone.
+
+## Work on it
+
+There is nothing to install. Every widget is a function that takes a profile and a theme and returns an SVG string, and the same code runs in the Action, on a host and in the builder.
+
+```bash
+node bin/insights.js --sample        # draw every widget into cards/
+node --test                          # run the tests
+npm run dev                          # builder at localhost:3000
+```
+
+To add a widget, write a function in [`src/widgets/toys.js`](src/widgets/toys.js), add one line to the list at the bottom, and run `npm run gallery`. To add a tool, edit [`catalog/catalog.json`](catalog/catalog.json) and run `npm run catalog`. New lines for the fortune cookie go in [`src/widgets/lines.js`](src/widgets/lines.js).
+
+An example of a full profile page is in [`examples/404rush.md`](examples/404rush.md).
+
+## Thanks
+
+This started as a collection of other people's work and still points to it. [CREDITS.md](CREDITS.md) names everyone whose ideas, colours, font or tools are used here, with links.
+
+MIT licence. Made by [Arush Giri](https://github.com/404rush).
+
+﹏𓊝﹏

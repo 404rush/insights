@@ -1,0 +1,32 @@
+name: insights
+description: Draw GitHub profile cards and games inside your own repo. One step, no servers, no extra token.
+author: 404rush
+branding: { icon: grid, color: blue }
+inputs:
+  user:
+    description: GitHub username. The repo owner if left out.
+  token:
+    description: The built-in token is enough for public data.
+    default: ${{ github.token }}
+  widgets:
+    description: Widget names separated by commas, or "all".
+    default: all
+  theme-dark:
+    description: Theme for readers in dark mode.
+    default: tokyonight
+  theme-light:
+    description: Theme for readers in light mode.
+    default: daylight
+  timezone:
+    description: Time zone name such as Asia/Kolkata, used by the coding clock and "today".
+    default: UTC
+  hide-languages:
+    description: Languages to leave out, separated by commas.
+  branch:
+    description: Branch to publish to. Set it to an empty string to only write files into the workspace.
+    default: output
+  folder:
+    description: Folder inside that branch.
+runs:
+  using: node24
+  main: src/action.js

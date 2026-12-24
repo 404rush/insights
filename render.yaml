@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: insights
+    runtime: node
+    plan: free
+    buildCommand: node scripts/build-site.js
+    startCommand: node bin/serve.js
+    envVars:
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ALLOWED_USERS
+        sync: false
