@@ -1,0 +1,24 @@
+# Pac-Man, Breakout, Galaga and Tetris, from https://github.com/abozanona/pacman-contribution-graph
+# Copy this file to .github/workflows/arcade.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: arcade/pacman-contribution-graph.svg, arcade/pacman-contribution-graph-dark.svg
+name: Pac-Man, Breakout, Galaga and Tetris
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: pacman,breakout,galaga,tetris
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: arcade

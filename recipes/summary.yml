@@ -1,0 +1,30 @@
+# Five profile summary cards, from https://github.com/vn7n24fzkq/github-profile-summary-cards
+# Copy this file to .github/workflows/summary.yml in your repo, then run it once from the Actions tab.
+# Needs a repository secret called METRICS_TOKEN: a classic token with no scopes, or read:user.
+# Makes, in the "output" branch: summary/0-profile-details.svg, summary/4-productive-time.svg
+name: Five profile summary cards
+on:
+  schedule:
+    - cron: "40 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Kolkata
+          THEME: tokyonight
+          AUTO_PUSH: false
+      - run: mkdir -p dist && cp profile-summary-card-output/tokyonight/*.svg dist/
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: summary

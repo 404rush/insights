@@ -1,0 +1,27 @@
+# Classic trophy row, from https://github.com/ryo-ma/github-profile-trophy
+# Copy this file to .github/workflows/trophies.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: trophies/trophy.svg
+name: Classic trophy row
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir -p dist
+      - uses: ryo-ma/github-profile-trophy@master
+        with:
+          username: ${{ github.repository_owner }}
+          output_path: dist/trophy.svg
+          theme: tokyonight
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: trophies

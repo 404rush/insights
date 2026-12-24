@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insights: cards and games for your GitHub profile</title>
+<meta name="description" content="Pick cards and games for your GitHub README. They are drawn in your own repo or on a free host, so nothing breaks when somebody else's server does.">
+<meta name="author" content="rush">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 7'%3E%3Cpath fill='%234468d8' d='M1 0h3v1H3v5h1v1H1V6h1V1H1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#widgets">Skip to the widgets</a>
+<header class="top wrap">
+  <a class="mark" href="#top">insights</a>
+  <nav aria-label="Main"><a href="#widgets">Widgets</a><a href="#play">Play</a><a href="#directory">Directory</a><a id="repo-link" href="https://github.com/404rush/insights">Source</a></nav>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <h1>Cards and games for your GitHub profile, drawn in your own repo</h1>
+    <form id="who">
+      <label for="user">Your GitHub username</label>
+      <div class="field"><span aria-hidden="true">github.com/</span><input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="octocat"><button>Show my cards</button></div>
+      <p id="status" role="status">Showing a made-up developer. Type your name to see yourself.</p>
+    </form>
+    <div id="graph" aria-hidden="true"></div>
+    <fieldset class="themes"><legend>Theme</legend><div id="themes"></div></fieldset>
+  </section>
+
+  <section id="widgets" class="wrap build">
+    <div>
+      <div class="bar"><h2 id="count">Widgets</h2><div class="seg" id="kind" role="group" aria-label="Which widgets to list"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="fun">Just for fun</button><button aria-pressed="false" data-k="insight">Your numbers</button><button aria-pressed="false" data-k="moving">Animated</button></div></div>
+      <div id="gallery"></div>
+    </div>
+    <aside aria-label="Your set">
+      <div class="panel">
+        <h2>Your set</h2>
+        <ol id="picked"></ol>
+        <p id="none" class="soft">Nothing picked yet. Add a widget and the code for it appears here.</p>
+        <div id="code" hidden>
+          <div class="seg" id="mode" role="group" aria-label="Where the widgets run"><button aria-pressed="true" data-m="repo">In your repo</button><button aria-pressed="false" data-m="host">On a free host</button></div>
+          <div id="steps"></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="play" class="wrap">
+    <h2>Play</h2>
+    <p class="lead">Try these here. All four also live inside a README, where visitors make a move by opening an issue, a workflow plays it, and the picture updates.</p>
+    <div class="toys">
+      <article><h3>Four in a row</h3><p>Practise against the bot here, then try the shared board.</p><div class="drops" id="drops"></div><div class="toy" id="four"></div><p id="four-say" role="status"></p><div class="row"><button id="four-new">New game</button><a id="four-link" target="_blank" rel="noopener">Move on the shared board</a></div></article>
+      <article><h3>Pixel wall</h3><p>Pick a colour and a square. Your pixel joins everyone else's.</p><div class="swatches" id="swatches"></div><div class="toy" id="wall"></div><p id="wall-say" role="status">Click a square, or use the arrow keys on the wall.</p><div class="row"><a id="wall-link" class="off" aria-disabled="true" target="_blank" rel="noopener">Paint it on GitHub</a></div></article>
+      <article><h3>Bug sweeper</h3><p>Clear the field without waking a bug. The first square is safe.</p><div class="toy" id="mines"></div><p id="mines-say" role="status">Click to open. Right-click, or press F, to flag.</p><div class="row"><button id="mines-flag" aria-pressed="false">Flag mode</button><button id="mines-new">New field</button><a id="mines-link" target="_blank" rel="noopener">Move on the shared field</a></div></article>
+      <article><h3>Code word</h3><p>Guess the word before the battery runs out.</p><div class="toy" id="word"></div><div class="keys" id="keys"></div><p id="word-say" role="status"></p><div class="row"><button id="word-new">New word</button><a id="word-link" target="_blank" rel="noopener">Guess on the shared word</a></div></article>
+    </div>
+    <article class="music"><div><h3>Music box</h3><p>Hear the year. Each week is a beat, each weekday is a note, and busier days play louder.</p></div><button id="play-btn">Play the year</button><div id="roll" aria-hidden="true"></div></article>
+  </section>
+
+  <section id="directory" class="wrap">
+    <h2>Directory</h2>
+    <p class="lead">Good tools by other people, with the ways to run each one yourself. Hosted cards break when a stranger's server is busy, so own the copy if you can.</p>
+    <div class="bar"><input id="find" type="search" placeholder="Find a tool" aria-label="Find a tool"><div class="seg" id="how" role="group" aria-label="How it can run"><button aria-pressed="true" data-h="all">All</button><button aria-pressed="false" data-h="repo">In your repo</button><button aria-pressed="false" data-h="host">On a free host</button><button aria-pressed="false" data-h="link">By link alone</button></div></div>
+    <div id="tools"></div>
+  </section>
+</main>
+<footer class="wrap"><p>Made by <a href="https://github.com/404rush">Arush Giri</a>. MIT licence. <a id="credits" href="https://github.com/404rush/insights/blob/main/CREDITS.md">Credits</a> list the projects that inspired it. Previews read public data in your browser and nothing is stored.</p></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

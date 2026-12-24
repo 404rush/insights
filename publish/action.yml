@@ -1,0 +1,18 @@
+name: insights-publish
+description: Add a folder of files to a branch and leave everything already there in place.
+inputs:
+  folder:
+    description: Folder to publish.
+    default: dist
+  to:
+    description: Folder inside the branch.
+    default: ""
+  branch:
+    description: Branch to publish to.
+    default: output
+  token:
+    description: Needs contents write.
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: ../src/publish-action.js

@@ -1,0 +1,24 @@
+# Breakout with coloured bricks, from https://github.com/cyprieng/github-breakout
+# Copy this file to .github/workflows/breakout.yml in your repo, then run it once from the Actions tab.
+# Makes, in the "output" branch: breakout/light.svg, breakout/dark.svg
+name: Breakout with coloured bricks
+on:
+  schedule:
+    - cron: "40 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cyprieng/github-breakout@v1
+        with:
+          github_username: ${{ github.repository_owner }}
+          output_path: dist
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: breakout

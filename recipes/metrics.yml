@@ -1,0 +1,31 @@
+# The big one, with 40 or so plugins, from https://github.com/lowlighter/metrics
+# Copy this file to .github/workflows/metrics.yml in your repo, then run it once from the Actions tab.
+# Needs a repository secret called METRICS_TOKEN: a classic token with no scopes, or read:user.
+# Makes, in the "output" branch: metrics/metrics.svg
+name: The big one, with 40 or so plugins
+on:
+  schedule:
+    - cron: "50 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lowlighter/metrics@latest
+        with:
+          user: ${{ github.repository_owner }}
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: metrics.svg
+          output_action: none
+          base: header, activity, community, repositories, metadata
+          config_timezone: Asia/Kolkata
+          plugin_languages: yes
+      - run: mkdir -p dist && cp /metrics_renders/metrics.svg dist/
+      - uses: 404rush/insights/publish@main
+        with:
+          folder: dist
+          to: metrics
