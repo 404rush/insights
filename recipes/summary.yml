@@ -24,7 +24,7 @@ jobs:
           THEME: tokyonight
           AUTO_PUSH: false
       - run: mkdir -p dist && cp profile-summary-card-output/tokyonight/*.svg dist/
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: summary

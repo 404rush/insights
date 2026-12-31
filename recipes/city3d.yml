@@ -19,7 +19,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
       - run: mkdir -p dist && cp profile-3d-contrib/profile-green-animate.svg profile-3d-contrib/profile-night-rainbow.svg dist/
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: city3d

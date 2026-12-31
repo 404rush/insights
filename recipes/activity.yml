@@ -20,7 +20,7 @@ jobs:
           options: theme=tokyo-night&hide_border=true&area=true
           output_path: dist/activity-graph.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: activity

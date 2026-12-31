@@ -18,7 +18,7 @@ jobs:
         with:
           github_username: ${{ github.repository_owner }}
           output_path: dist
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: breakout

@@ -26,7 +26,7 @@ jobs:
           options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true
           path: dist/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: stats

@@ -30,7 +30,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     steps:
-      - uses: 404rush/insights@main
+      - uses: 404rush/insights@v1
         with:
           widgets: overview, streak, skyline
           timezone: Asia/Kolkata

@@ -134,3 +134,10 @@ test('commit times are optional', async (t) => {
   t.mock.method(globalThis, 'fetch', async (_u, o) => (o.body.includes('history(') ? Response.json({ errors: [{ message: 'timeout' }] }) : Response.json({ data: reply(o.body) })));
   const p = await fetchProfile('rush', { token: 'x' }); assert.deepEqual(p.stamps, []); assert.equal(p.commits, 7);
 });
+test('copied workflows follow the v1 tag, not main', () => {
+  for (const f of ['README.md', ...readdirSync('recipes').map((r) => `recipes/${r}`)]) {
+    const s = readFileSync(f, 'utf8');
+    assert.doesNotMatch(s, /404rush\/insights(\/publish)?@main/, f);
+    assert.match(s, /404rush\/insights(\/publish)?@v1/, f);
+  }
+});

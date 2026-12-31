@@ -20,6 +20,8 @@ const pressed = (box, b) => box.querySelectorAll('button').forEach((x) => x.setA
 const host = location.hostname.match(/^([\w-]+)\.github\.io$/i);
 const HOME = host ? `${host[1]}/${location.pathname.split('/')[1] || host[1] + '.github.io'}` : '404rush/insights';
 $('#repo-link').href = `https://github.com/${HOME}`;
+// Forks do not carry the release tags, so a fork's builder points at its own main branch.
+const REF = HOME.toLowerCase() === '404rush/insights' ? 'v1' : 'main';
 $('#credits').href = `https://github.com/${HOME}/blob/main/CREDITS.md`;
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
@@ -99,7 +101,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     steps:
-      - uses: ${HOME}@main
+      - uses: ${HOME}@${REF}
         with:
           widgets: ${s.picked.join(', ')}
           theme-dark: ${p.dark}

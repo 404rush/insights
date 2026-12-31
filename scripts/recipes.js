@@ -90,7 +90,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 ${steps}
-      - uses: 404rush/insights/publish@main
+      - uses: 404rush/insights/publish@v1
         with:
           folder: dist
           to: ${id}
